@@ -1,0 +1,119 @@
+<div class="page">
+  <div class="header">
+    <div class="header-icon">📋</div>
+    <h2>User Registration</h2>
+    <p class="subtitle">Please fill in all required fields</p>
+  </div>
+
+  <div class="form-card">
+    <form [formGroup]="form" (ngSubmit)="onSubmit()">
+
+      <!-- ROW: First Name + Last Name -->
+      <div class="form-row">
+        <div class="form-group">
+          <label>First Name <span class="req">*</span></label>
+          <input class="input" placeholder="Juan" formControlName="firstName" />
+          <small class="error" *ngIf="isInvalid('firstName')">First name is required.</small>
+          <small class="success" *ngIf="isValid('firstName')">✓ Good</small>
+        </div>
+        <div class="form-group">
+          <label>Last Name <span class="req">*</span></label>
+          <input class="input" placeholder="Dela Cruz" formControlName="lastName" />
+          <small class="error" *ngIf="isInvalid('lastName')">Last name is required.</small>
+          <small class="success" *ngIf="isValid('lastName')">✓ Good</small>
+        </div>
+      </div>
+
+      <!-- Email -->
+      <div class="form-group">
+        <label>Email Address <span class="req">*</span></label>
+        <input class="input" type="email" placeholder="juan@example.com" formControlName="email" />
+        <small class="error" *ngIf="isInvalid('email')">Enter a valid email address.</small>
+        <small class="success" *ngIf="isValid('email')">✓ Valid email</small>
+      </div>
+
+      <!-- Phone -->
+      <div class="form-group">
+        <label>Phone Number <span class="req">*</span></label>
+        <input class="input" type="tel" placeholder="09XXXXXXXXX" formControlName="phone" />
+        <small class="error" *ngIf="isInvalid('phone')">Enter a valid 10-11 digit phone number.</small>
+        <small class="success" *ngIf="isValid('phone')">✓ Valid number</small>
+      </div>
+
+      <!-- ROW: Gender + Birthdate -->
+      <div class="form-row">
+        <div class="form-group">
+          <label>Gender <span class="req">*</span></label>
+          <select class="input" formControlName="gender">
+            <option value="">-- Select --</option>
+            <option value="male">Male</option>
+            <option value="female">Female</option>
+            <option value="other">Other</option>
+          </select>
+          <small class="error" *ngIf="isInvalid('gender')">Please select a gender.</small>
+        </div>
+        <div class="form-group">
+          <label>Birthdate <span class="req">*</span></label>
+          <input class="input" type="date" formControlName="birthdate" />
+          <small class="error" *ngIf="isInvalid('birthdate')">Birthdate is required.</small>
+        </div>
+      </div>
+
+      <!-- Address -->
+      <div class="form-group">
+        <label>Address <span class="req">*</span></label>
+        <input class="input" placeholder="123 Main St, Barangay" formControlName="address" />
+        <small class="error" *ngIf="isInvalid('address')">Address is required.</small>
+        <small class="success" *ngIf="isValid('address')">✓ Good</small>
+      </div>
+
+      <!-- ROW: City + Status -->
+      <div class="form-row">
+        <div class="form-group">
+          <label>City <span class="req">*</span></label>
+          <select class="input" formControlName="city">
+            <option value="">-- Select City --</option>
+            <option value="manila">Manila</option>
+            <option value="cebu">Cebu</option>
+            <option value="davao">Davao</option>
+            <option value="quezon">Quezon City</option>
+            <option value="other">Other</option>
+          </select>
+          <small class="error" *ngIf="isInvalid('city')">Please select a city.</small>
+        </div>
+        <div class="form-group">
+          <label>Status <span class="req">*</span></label>
+          <select class="input" formControlName="status">
+            <option value="">-- Select --</option>
+            <option value="permanent">Permanent</option>
+            <option value="probationary">Probationary</option>
+            <option value="contractual">Contractual</option>
+          </select>
+          <small class="error" *ngIf="isInvalid('status')">Please select a status.</small>
+        </div>
+      </div>
+
+      <!-- Comments -->
+      <div class="form-group">
+        <label>Comments <span class="optional">(optional)</span></label>
+        <textarea class="input textarea" placeholder="Additional notes..." formControlName="comments" rows="3"></textarea>
+      </div>
+
+      <!-- BUTTONS -->
+      <div class="btn-row">
+        <button class="btn btn-reset" type="button" (click)="reset()">Reset</button>
+        <button class="btn btn-submit" type="submit">Submit</button>
+      </div>
+
+    </form>
+
+    <!-- Success Toast -->
+    <div class="toast" *ngIf="submitted">
+      <div class="toast-icon">✓</div>
+      <div>
+        <strong>Registration Successful!</strong><br>
+        <span>{{ form.value.firstName }} {{ form.value.lastName }} — {{ form.value.email }}</span>
+      </div>
+    </div>
+  </div>
+</div>

@@ -56,11 +56,7 @@ label {
   cursor: pointer;
 }
 
-.toast {
-  margin-top: 1.5rem;
-  padding: 0.75rem 1rem;
-  background: #e8f5e9;
-  border: 1px solid green;
-  color: #2e7d32;
-  font-size: 0.9rem;
+.btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
 }

@@ -14,13 +14,12 @@ export class ReactiveDemoComponent {
 
   roles = ['Admin', 'User', 'Guest'];
   form: FormGroup;
-  submitted = false;
 
   constructor(private fb: FormBuilder) {
     this.form = this.fb.group({
-      username: ['', [Validators.required, Validators.minLength(4), Validators.maxLength(12)]],
+      username: ['', [Validators.required, Validators.pattern('[a-zA-Z0-9_]{4,12}')]],
       email:    ['', [Validators.required, Validators.email]],
-      password: ['', [Validators.required, Validators.minLength(8)]],
+      password: ['', [Validators.required, Validators.pattern('(?=.*[a-z])(?=.*[A-Z])(?=.*[0-9]).{8,}')]],
       role:     ['Admin', Validators.required]
     });
   }
@@ -29,9 +28,7 @@ export class ReactiveDemoComponent {
     if (this.form.invalid) {
       this.form.markAllAsTouched();
     } else {
-      this.submitted = true;
       console.log(this.form.value);
-      setTimeout(() => { this.submitted = false; }, 4000);
     }
   }
 
