@@ -1,0 +1,44 @@
+<div class="page">
+  <h2>Reactive Form</h2>
+
+  <div class="form-card">
+    <form [formGroup]="form" (ngSubmit)="onSubmit()">
+
+      <!-- USERNAME -->
+      <div class="form-group">
+        <label>Username</label>
+        <input class="input" placeholder="Username" formControlName="username" />
+        <small class="error" *ngIf="isInvalid('username')">
+          Username: 4-12 chars (letters/numbers/_)
+        </small>
+      </div>
+
+      <!-- EMAIL -->
+      <div class="form-group">
+        <input class="input" type="email" placeholder="Email" formControlName="email" />
+        <small class="error" *ngIf="isInvalid('email')">
+          Enter a valid email
+        </small>
+      </div>
+
+      <!-- PASSWORD -->
+      <div class="form-group">
+        <input class="input" type="password" placeholder="Password" formControlName="password" />
+        <small class="error" *ngIf="isInvalid('password')">
+          Password: 8+ with upper, lower, number
+        </small>
+      </div>
+
+      <!-- ROLE -->
+      <div class="form-group">
+        <select class="input" formControlName="role">
+          <option *ngFor="let r of roles" [value]="r">{{ r }}</option>
+        </select>
+      </div>
+
+      <!-- SUBMIT -->
+      <button class="btn" type="submit" [disabled]="form.invalid">Submit</button>
+
+    </form>
+  </div>
+</div>
