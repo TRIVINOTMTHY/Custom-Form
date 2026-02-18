@@ -1,0 +1,41 @@
+<!-- app.component.html -->
+<!-- Top navigation bar with Bootstrap + RouterLink -->
+
+<nav class="navbar navbar-dark bg-dark border-bottom border-danger border-3 sticky-top">
+  <div class="container-fluid px-4">
+
+    <!-- Brand -->
+    <span class="navbar-brand font-mono text-white">
+      Angular<span class="text-danger fw-bold">_</span>Forms
+    </span>
+
+    <!-- Nav Links -->
+    <ul class="navbar-nav flex-row gap-1">
+      <li class="nav-item">
+        <a class="nav-link px-3 py-2 font-mono small text-uppercase"
+           routerLink="/template-demo"
+           routerLinkActive="active-link">
+          Template-Demo
+        </a>
+      </li>
+      <li class="nav-item">
+        <a class="nav-link px-3 py-2 font-mono small text-uppercase"
+           routerLink="/reactive-demo"
+           routerLinkActive="active-link">
+          Reactive-Demo
+        </a>
+      </li>
+      <li class="nav-item">
+        <a class="nav-link px-3 py-2 font-mono small text-uppercase"
+           routerLink="/"
+           routerLinkActive="active-link"
+           [routerLinkActiveOptions]="{ exact: true }">
+          Home
+        </a>
+      </li>
+    </ul>
+  </div>
+</nav>
+
+<!-- Router Outlet: renders the active route component -->
+<router-outlet></router-outlet>

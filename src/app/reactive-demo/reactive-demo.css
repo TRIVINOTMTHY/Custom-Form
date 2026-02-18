@@ -1,0 +1,11 @@
+/* reactive-demo.css */
+
+.page {
+  max-width: 500px;
+  margin: 2rem auto;
+  padding: 0 1rem;
+  font-family: Arial, sans-serif;
+}
+
+h2 { margin-bottom: 1rem; }
+p  { color: #555; }

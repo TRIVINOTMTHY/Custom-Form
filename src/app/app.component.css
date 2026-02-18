@@ -1,0 +1,49 @@
+/* app.component.css — Global styles + Navigation */
+
+/* ─── GOOGLE FONTS ─────────────────────────────────────────────── */
+@import url('https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=Syne:wght@400;600;700;800&display=swap');
+
+/* ─── GLOBAL RESET ─────────────────────────────────────────────── */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  background: #f5f0e8;
+  color: #0a0a0f;
+  font-family: 'Syne', sans-serif;
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+/* ─── UTILITY ──────────────────────────────────────────────────── */
+.font-mono {
+  font-family: 'Space Mono', monospace !important;
+  font-size: 0.8rem;
+  letter-spacing: 0.12em;
+}
+
+/* ─── NAVBAR LINKS ─────────────────────────────────────────────── */
+.nav-link {
+  color: #b8b0a0 !important;
+  border: 1px solid transparent;
+  transition: all 0.2s;
+  letter-spacing: 0.12em;
+  font-family: 'Space Mono', monospace;
+  font-size: 0.72rem;
+}
+
+.nav-link:hover {
+  color: #f5f0e8 !important;
+  border-color: #0057ff;
+  background: rgba(0, 87, 255, 0.15);
+}
+
+/* routerLinkActive applies this class when route is active */
+.active-link {
+  color: #ff3d00 !important;
+  border-color: #ff3d00 !important;
+  background: rgba(255, 61, 0, 0.12) !important;
+}
